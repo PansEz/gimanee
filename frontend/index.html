@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A health chatbot and short health guides in English and Thai.">
+  <title>GIMANEE: Thai health chatbot and guides</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<!-- Text comes from js/locales/: data-i18n fills the content, data-i18n-label the aria-label. -->
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip"></a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#main"><img src="assets/logo.png" alt="" width="36" height="36">GIMANEE</a>
+      <nav class="site-nav" data-i18n-label="nav.label">
+        <a href="#chat" data-i18n="nav.chat"></a>
+        <a href="#guides" data-i18n="nav.guides"></a>
+        <a href="#bmi" data-i18n="nav.bmi"></a>
+        <a href="#emergency" data-i18n="nav.emergency"></a>
+      </nav>
+      <div class="language" role="group" data-i18n-label="nav.language">
+        <button type="button" data-language="en" lang="en">English</button>
+        <button type="button" data-language="th" lang="th">ไทย</button>
+      </div>
+      <a class="call-link" href="tel:1669" data-i18n="nav.call"></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-text">
+          <h1 data-i18n="hero.title"></h1>
+          <p class="lead" data-i18n="hero.intro"></p>
+          <h2 class="examples-title" data-i18n="hero.examples"></h2>
+          <ul class="examples" id="examples"></ul>
+        </div>
+
+        <section class="chat" id="chat" aria-labelledby="chat-title">
+          <div class="chat-head">
+            <h2 id="chat-title" data-i18n="chat.title"></h2>
+            <p data-i18n="chat.limits"></p>
+          </div>
+          <div class="chat-log" id="chat-log" role="log" tabindex="0" aria-labelledby="chat-title"></div>
+          <form class="chat-form" id="chat-form">
+            <label for="chat-input" data-i18n="chat.label"></label>
+            <div class="chat-row">
+              <input id="chat-input" type="text" maxlength="300" autocomplete="off" required data-i18n-placeholder="chat.placeholder">
+              <button class="button" type="submit" data-i18n="chat.send"></button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section class="guides wrap" id="guides">
+      <h2 data-i18n="guides.title"></h2>
+      <div class="guides-layout">
+        <nav class="guide-list" id="guide-list" data-i18n-label="guides.choose"></nav>
+        <article class="guide" id="guide" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section class="bmi" id="bmi">
+      <div class="wrap">
+        <div>
+          <h2 data-i18n="bmi.title"></h2>
+          <p data-i18n="bmi.intro"></p>
+          <form id="bmi-form" novalidate>
+            <label>
+              <span data-i18n="bmi.weight"></span>
+              <input name="weight" type="number" inputmode="decimal" step="any">
+            </label>
+            <label>
+              <span data-i18n="bmi.height"></span>
+              <input name="height" type="number" inputmode="decimal" step="any">
+            </label>
+            <button class="button" type="submit" data-i18n="bmi.submit"></button>
+          </form>
+          <p class="form-error" id="bmi-error" role="alert"></p>
+        </div>
+        <div class="bmi-result">
+          <div id="bmi-output" aria-live="polite"></div>
+          <ol class="bmi-scale" id="bmi-scale"></ol>
+          <p class="small"><span data-i18n="bmi.caveat"></span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5824639" target="_blank" rel="noopener" data-i18n="bmi.source"></a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="emergency wrap" id="emergency">
+      <h2 data-i18n="emergency.title"></h2>
+      <ul>
+        <li class="urgent">
+          <a href="tel:1669">1669</a>
+          <div><h3 data-i18n="emergency.lines.ems.name"></h3><p data-i18n="emergency.lines.ems.detail"></p></div>
+        </li>
+        <li>
+          <a href="tel:1323">1323</a>
+          <div><h3 data-i18n="emergency.lines.mental.name"></h3><p data-i18n="emergency.lines.mental.detail"></p></div>
+        </li>
+        <li>
+          <a href="tel:1422">1422</a>
+          <div><h3 data-i18n="emergency.lines.ddc.name"></h3><p data-i18n="emergency.lines.ddc.detail"></p></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="about wrap">
+      <h2 data-i18n="about.title"></h2>
+      <div>
+        <p data-i18n="about.body.0"></p>
+        <p data-i18n="about.body.1"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p data-i18n="footer.note"></p>
+      <a href="https://github.com/PansEz/gimanee" data-i18n="footer.code"></a>
+    </div>
+  </footer>
+</body>
+</html>
